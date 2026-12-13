@@ -1,4 +1,4 @@
-# sykepenger-github-workflows
+# sp-github-workflows
 
 Gjenbrukbare GitHub Actions-workflows (`workflow_call`) og actions for team TBD
 sine applikasjoner. Workflowene lå tidligere i `navikt/helse-sp-forsikring` og er
@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: navikt/sykepenger-github-workflows/.github/actions/copilot-setup-steps@<sha> # v1.0.0
+      - uses: navikt/sp-github-workflows/.github/actions/copilot-setup-steps@<sha> # v1.0.0
         with:
           kotlin: true
           node: true
@@ -69,13 +69,13 @@ holde referansen oppdatert:
 ```yaml
 jobs:
   bygg-og-test:
-    uses: navikt/sykepenger-github-workflows/.github/workflows/bygg-og-test-med-gradle.yml@<sha> # v1.0.0
+    uses: navikt/sp-github-workflows/.github/workflows/bygg-og-test-med-gradle.yml@<sha> # v1.0.0
     permissions:
       contents: read
 
   bygg-image:
     needs: bygg-og-test
-    uses: navikt/sykepenger-github-workflows/.github/workflows/bygg-modul-image-med-jib.yml@<sha> # v1.0.0
+    uses: navikt/sp-github-workflows/.github/workflows/bygg-modul-image-med-jib.yml@<sha> # v1.0.0
     with:
       modul: min-modul
     permissions:
@@ -86,7 +86,7 @@ jobs:
 
   deploy:
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy.yml@<sha> # v1.0.0
+    uses: navikt/sp-github-workflows/.github/workflows/deploy.yml@<sha> # v1.0.0
     with:
       CLUSTER: dev-gcp
       RESOURCE: .nais/app.yaml
@@ -102,7 +102,7 @@ Med `deploy-v2.yml` ser deploy-jobben slik ut i stedet:
 ```yaml
   deploy:
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy-v2.yml@<sha> # v1.0.0
+    uses: navikt/sp-github-workflows/.github/workflows/deploy-v2.yml@<sha> # v1.0.0
     with:
       manifest: .nais/app.yaml
       environment: dev-gcp
