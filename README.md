@@ -1,7 +1,7 @@
 # sp-github-workflows
 
 Gjenbrukbare GitHub Actions-workflows (`workflow_call`) og actions for team TBD
-sine applikasjoner. Workflowene lå tidligere i `navikt/helse-sp-forsikring` og er
+sine applikasjoner. Workflowene lå tidligere i `navikt/sp-forsikring` og er
 flyttet hit slik at flere repoer kan dele dem, referere til dem med commit-SHA og
 holde dem oppdatert med Dependabot.
 
@@ -31,7 +31,7 @@ fra hvilken modul som bygges er de to like.
 ### `copilot-setup-steps`
 
 Setter opp miljøet til Copilot-agenten. Actionen sjekker ut kall-repoet,
-installerer Nav-tilpasninger og skills fra `navikt/helse-sas-meta` med
+installerer Nav-tilpasninger og skills fra `navikt/sp-sas-meta` med
 nav-pilot, og gjør valgte verktøy tilgjengelige. Den installerer ikke
 prosjektavhengigheter. Det gjør agenten selv ved behov.
 
